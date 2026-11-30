@@ -73,3 +73,7 @@ Base `/api`. Las rutas privadas requieren `Authorization: Bearer <token>`. Los e
 | `JWT_EXPIRACION` | Duración de la sesión (por defecto `8h`) |
 | `FRONTEND_URL` | Dominio del frontend permitido por CORS |
 | `ZONA_HORARIA` | Zona para calcular tareas vencidas (por defecto `America/Lima`) |
+
+## Tareas y reglas del equipo
+
+Las tareas de cada integrante y las reglas obligatorias para trabajar en este repositorio están en [`ROADMAP.md`](ROADMAP.md).
