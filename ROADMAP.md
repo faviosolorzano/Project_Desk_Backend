@@ -1,6 +1,6 @@
 # ROADMAP · Backend (API) · Project Desk
 
-Este archivo dice **qué tiene que hacer cada integrante en este repositorio**, **para cuándo** y **con qué reglas**.
+Este archivo dice **qué tiene que programar cada integrante en este repositorio**, **para cuándo** y **con qué reglas**.
 Todo cambio en este repo debe respetar las reglas de la sección 3. Si algo no está aquí, se consulta al grupo antes de hacerlo.
 
 **Presentación:** sábado 5 de diciembre de 2026 · **API publicada:** https://project-desk-backend-anbt.onrender.com/api/salud
@@ -9,90 +9,122 @@ Todo cambio en este repo debe respetar las reglas de la sección 3. Si algo no e
 
 ## 1. Estado actual
 
-El backend está **completo**: 34 endpoints, 8 tablas y **92 pruebas automáticas** que pasan.
-Lo que queda es **verificar en la versión publicada**, **preparar la explicación** de cada módulo y cerrar los pendientes de calidad.
+La base del backend ya funciona: 34 endpoints, 8 tablas y **92 pruebas automáticas** que pasan, publicada en Render.
+Sobre esa base, **cada integrante programa mejoras de su módulo**. Cada tarea indica qué programar, en qué archivos, cuándo está terminada y en qué rama trabajarla.
 
-| Módulo | RF | Responsable | Código | Estado |
-|---|---|---|---|---|
-| 1 · Autenticación y seguridad | 01–07 | Alexander | ✅ | Falta verificar y preparar exposición |
-| 2 · Administración de usuarios | 08–11 | Piero | ✅ | Falta verificar y preparar exposición |
-| 3 · Proyectos y miembros | 12–19 | Jason | ✅ | Falta verificar y preparar exposición |
-| 4 · Tareas, asignación y Kanban | 20–29 | Diego | ✅ | Falta verificar y preparar exposición |
-| 5 · Etiquetas y comentarios | 30–33 | Eduardo | ✅ | Falta verificar y preparar exposición |
-| 6 · Dashboard, despliegue y demo | 34–38 | Favio | ✅ | Falta verificar y preparar exposición |
+| Módulo | RF | Responsable | Tareas de código en este repo |
+|---|---|---|---|
+| 1 · Autenticación y seguridad | 01–07 | Alexander | B1.1 · B1.2 |
+| 2 · Administración de usuarios | 08–11 | Piero | B2.1 · B2.2 |
+| 3 · Proyectos y miembros | 12–19 | Jason | B3.1 · B3.2 |
+| 4 · Tareas, asignación y Kanban | 20–29 | Diego | B4.1 · B4.2 |
+| 5 · Etiquetas y comentarios | 30–33 | Eduardo | B5.1 · B5.2 |
+| 6 · Dashboard y despliegue | 34–38 | Favio | B6.1 · B6.2 · revisión de PR |
 
-La trazabilidad completa de cada RF (ruta, prueba de aceptación y estado) está en el repo general:
+Cada tarea del backend tiene su pareja en el frontend (por ejemplo, B2.1 se muestra en pantalla con F2.1). La hace **la misma persona**, así que primero termina la del backend.
+
+La trazabilidad completa de cada RF está en el repo general:
 https://github.com/faviosolorzano/Project_Desk/blob/main/docs/TRAZABILIDAD.md
 
 ---
 
-## 2. Tareas por integrante
+## 2. Tareas de código por integrante
 
-Marca cada tarea con `[x]` cuando la termines y haz commit con el mensaje `roadmap: <tarea terminada>`.
-Las pruebas manuales se hacen con **Thunder Client** (extensión de VS Code) o **Postman** contra la API publicada.
-Para las rutas privadas primero haz `POST /api/auth/login` y usa el `token` en la cabecera `Authorization: Bearer <token>`.
+**Fechas:** las tareas del backend se terminan el **1 y 2 de diciembre**; el **3 de diciembre a las 20:00** se congela el código (después solo se corrigen errores); el **4** es el ensayo.
 
-### Alexander · Autenticación y seguridad (RF-01 a RF-07)
-**Archivos:** `src/services/auth.service.js`, `src/controllers/auth.controller.js`, `src/routes/auth.routes.js`, `src/middlewares/verificarToken.js`, `src/middlewares/permitirRoles.js`, `src/utils/token.js`, `src/validaciones/auth.validacion.js`
+**Cómo entregar cada tarea:**
+1. `git pull` y crea tu rama: `git checkout -b <rama indicada en la tarea>`.
+2. Programa respetando las reglas de la sección 3.
+3. Agrega o actualiza pruebas en `pruebas/pruebaApi.mjs` y comprueba que **todas** pasan (`npm run db:iniciar` en una base local y luego `npm run probar`).
+4. Sube tu rama (`git push -u origin <rama>`) y abre un **Pull Request** hacia `main` en GitHub.
+5. Favio revisa y hace el merge. **Al entrar a `main`, Render publica solo**, por eso nadie sube directo a `main`.
+6. Marca la tarea con `[x]` en este archivo.
 
-- [ ] **1 dic** · Probar `POST /auth/registro`: cuenta nueva (201, rol MIEMBRO), correo repetido (409) y datos inválidos (400)
-- [ ] **1 dic** · Probar `POST /auth/login`: clave correcta (200 + token) e incorrecta (401)
-- [ ] **1 dic** · Probar `GET/PUT /auth/perfil` y `PATCH /auth/clave` (con clave actual incorrecta debe dar 400)
-- [ ] **2 dic** · Probar una ruta privada sin token (401) y con un token inventado (401)
-- [ ] **3 dic** · Preparar la explicación: cómo se cifra la contraseña (bcrypt), qué guarda el JWT, qué hacen `verificarToken` (401) y `permitirRoles` (403) y por qué se consulta el usuario en cada petición
+---
 
-### Piero · Administración de usuarios (RF-08 a RF-11)
-**Archivos:** `src/services/usuarios.service.js`, `src/controllers/usuarios.controller.js`, `src/routes/usuarios.routes.js`
+### Alexander · Autenticación y seguridad
 
-- [ ] **1 dic** · Probar `GET /usuarios` como ADMIN (200) y como MIEMBRO (403)
-- [ ] **1 dic** · Probar `GET /usuarios?buscar=` por nombre y por correo
-- [ ] **2 dic** · Probar `PATCH /usuarios/:id/rol` y comprobar que el nuevo rol aplica sin volver a iniciar sesión
-- [ ] **2 dic** · Probar `PATCH /usuarios/:id/estado`: una cuenta desactivada no puede iniciar sesión (401) y su token deja de servir; volver a activarla
-- [ ] **3 dic** · Preparar la explicación: diferencia entre **rol** (middleware `permitirRoles`) y **permiso sobre un recurso** (`permisos.service.js`), y por qué el ADMIN no puede cambiar su propio rol
+- [ ] **B1.1 · Limitar los intentos de inicio de sesión** · rama `feature/alexander-limite-login` · 1 dic
+  - Crear `src/middlewares/limitarIntentosLogin.js` y usarlo solo en `POST /auth/login` (`src/routes/auth.routes.js`).
+  - Máximo **5 intentos fallidos por correo en 15 minutos**. El intento 6 responde **429** con `{ "error": "Demasiados intentos. Intenta de nuevo en X minutos" }`.
+  - Un inicio de sesión correcto reinicia el contador. Guardarlo en memoria (`Map`), sin librerías nuevas.
+  - **Terminado cuando:** hay pruebas nuevas para el intento 6 (429) y para el reinicio del contador, y las demás siguen pasando.
 
-### Jason · Proyectos y miembros (RF-12 a RF-19)
-**Archivos:** `src/services/proyectos.service.js`, `src/services/permisos.service.js`, `src/controllers/proyectos.controller.js`, `src/routes/proyectos.routes.js`, `src/validaciones/proyectos.validacion.js`
+- [ ] **B1.2 · Contraseñas más seguras** · rama `feature/alexander-clave-segura` · 2 dic
+  - En `validarClave` (`src/utils/validar.js`): además de 8 caracteres, exigir **al menos una letra y un número**.
+  - Aplica al registro y al cambio de contraseña, con un mensaje claro: "La contraseña debe tener al menos una letra y un número".
+  - La clave de prueba `Demo12345` sigue siendo válida.
+  - **Terminado cuando:** hay pruebas de una clave solo con letras y otra solo con números (400).
 
-- [ ] **1 dic** · Probar `POST /proyectos` (fechas invertidas deben dar 400) y `GET /proyectos` con los 3 roles
-- [ ] **2 dic** · Probar `PUT` y `DELETE /proyectos/:id` como líder (200/204) y como miembro (403); comprobar que al borrar se borran sus tareas
-- [ ] **2 dic** · Probar agregar integrante (duplicado → 409) y quitar integrante (sus tareas quedan sin asignar)
-- [ ] **2 dic** · Probar `GET /proyectos/:id/equipo` y `/actividad`
-- [ ] **3 dic** · Preparar la explicación: cálculo del % de avance en SQL, qué es una **transacción** (crear proyecto + agregar líder, quitar miembro + desasignar tareas) y cómo se registra la actividad
+### Piero · Administración de usuarios
 
-### Diego · Tareas, asignación y Kanban (RF-20 a RF-29)
-**Archivos:** `src/services/tareas.service.js`, `src/controllers/tareas.controller.js`, `src/routes/tareas.routes.js`, `src/validaciones/tareas.validacion.js`
+- [ ] **B2.1 · Filtros y paginación en la lista de usuarios** · rama `feature/piero-usuarios-paginacion` · 1 dic
+  - `GET /usuarios` acepta `?rol=ADMIN|LIDER|MIEMBRO`, `?activo=true|false`, `?pagina=1` y `?limite=20` (máximo 50), además del `?buscar=` actual.
+  - Responde `{ "usuarios": [...], "total": 34, "pagina": 1, "totalPaginas": 2 }`.
+  - Archivos: `src/services/usuarios.service.js`, `src/controllers/usuarios.controller.js`.
+  - ⚠️ Cambia el formato de la respuesta: la pantalla `/usuarios` (tu tarea F2.1) debe adaptarse **en la misma fecha**.
+  - **Terminado cuando:** hay pruebas para cada filtro, para la página 2 y para un `?limite` inválido (400).
 
-- [ ] **1 dic** · Probar `POST /proyectos/:id/tareas`: responsable que no es del proyecto (400) y etiqueta que no existe (400, sin guardar nada)
-- [ ] **2 dic** · Probar `PUT`, `DELETE` y `PATCH /tareas/:id/estado`; un miembro que no es responsable debe recibir 403
-- [ ] **2 dic** · Probar `GET /tareas/mias` y los filtros `?estado`, `?prioridad`, `?responsableId`, `?etiquetaId`, `?buscar`
-- [ ] **2 dic** · Probar la búsqueda con tildes en mayúscula (por ejemplo `?buscar=MENÚ`) en la base de Supabase y anotar el resultado en `HISTORIAL.md`
-- [ ] **3 dic** · Preparar la explicación: cómo se calcula "vencida" con la hora de Lima (`HOY`), por qué es una consulta parametrizada (`$1`, `$2`) y cómo se arman los filtros
+- [ ] **B2.2 · Proteger al último administrador** · rama `feature/piero-ultimo-admin` · 2 dic
+  - No se puede quitar el rol ADMIN ni desactivar a una cuenta si es **el único ADMIN activo** → 400 con un mensaje claro.
+  - Archivo: `src/services/usuarios.service.js` (`cambiarRol` y `cambiarEstado`).
+  - **Terminado cuando:** hay una prueba que intenta dejar el sistema sin administradores y recibe 400.
 
-### Eduardo · Etiquetas y comentarios (RF-30 a RF-33)
-**Archivos:** `src/services/etiquetas.service.js`, `src/services/comentarios.service.js`, sus controladores y rutas
+### Jason · Proyectos y miembros
 
-- [ ] **1 dic** · Probar el CRUD de `/etiquetas`: nombre repetido (409), color inválido (400) y como MIEMBRO (403)
-- [ ] **2 dic** · Probar `GET/POST /tareas/:id/comentarios` y `DELETE /comentarios/:id` (otro usuario → 403)
-- [ ] **3 dic** · Preparar la explicación: cómo `manejarErrores.js` convierte los errores de PostgreSQL (`UNIQUE`, `CHECK`, `FOREIGN KEY`) en respuestas 409 y 400, y el borrado en cascada de las etiquetas
+- [ ] **B3.1 · Buscar y filtrar proyectos en la API** · rama `feature/jason-buscar-proyectos` · 1 dic
+  - `GET /proyectos` acepta `?buscar=` (por nombre, sin distinguir mayúsculas) y `?estado=activo|finalizado|archivado`.
+  - Siempre respetando lo que cada rol puede ver.
+  - Archivos: `src/services/proyectos.service.js`, `src/controllers/proyectos.controller.js`, `src/validaciones/proyectos.validacion.js`.
+  - **Terminado cuando:** hay pruebas de búsqueda, de filtro por estado y de un estado inválido (400).
 
-### Favio · Dashboard, despliegue y demo (RF-34 a RF-38)
-**Archivos:** `src/services/dashboard.service.js`, `src/app.js`, `src/server.js`, `src/config/`, `db/schema.sql`, `scripts/iniciarBaseDatos.js`
+- [ ] **B3.2 · Actividad por páginas** · rama `feature/jason-actividad-paginada` · 2 dic
+  - `GET /proyectos/:id/actividad` acepta `?limite=20` (máximo 50) y `?antesDe=<id>` para traer las acciones anteriores a esa.
+  - Responde `{ "actividad": [...], "hayMas": true }`.
+  - Archivo: `src/services/actividad.service.js`.
+  - ⚠️ Cambia el formato de la respuesta: la pestaña Actividad (tu tarea F3.2) debe adaptarse **en la misma fecha**.
+  - **Terminado cuando:** hay una prueba que pide 5, luego las 5 anteriores, y comprueba `hayMas`.
 
-- [ ] **1 dic** · Probar `GET /dashboard` con los 3 roles y comprobar que cada uno ve solo sus datos
-- [ ] **2 dic** · Medir el tiempo de respuesta de listar, crear y mover una tarea en la API publicada (RNF-12) y anotarlo en `HISTORIAL.md`
-- [ ] **4 dic** · Antes del ensayo: avisar al grupo y ejecutar `npm run db:iniciar` para dejar los datos de prueba limpios
-- [ ] **5 dic** · Abrir la API 5 minutos antes de exponer para que Render "despierte"
-- [ ] **3 dic** · Preparar la explicación: la arquitectura en capas, las variables de entorno en Render, por qué la API escucha en `0.0.0.0` y la conexión a Supabase por el *pooler*
+### Diego · Tareas, asignación y Kanban
 
-### Tareas de todo el grupo
+- [ ] **B4.1 · Búsqueda sin importar las tildes** · rama `feature/diego-busqueda-tildes` · 1 dic
+  - Activar la extensión `unaccent` al inicio de `db/schema.sql` (`CREATE EXTENSION IF NOT EXISTS unaccent;`).
+  - En el filtro `buscar` de `src/services/tareas.service.js`, comparar con `unaccent(t.titulo) ILIKE unaccent(...)`, para que "menu", "MENÚ" y "menú" encuentren lo mismo.
+  - ⚠️ Cambia el esquema: avisar al grupo antes del merge.
+  - **Terminado cuando:** hay una prueba que busca "MENU" y encuentra "Corregir menú en celulares".
 
-| Tarea | Responsable | Fecha |
-|---|---|---|
-| Diagrama **E-R** de las 8 tablas (basado en `db/schema.sql`) | Piero (con Jason) | 2 dic |
-| Diagrama de **arquitectura** (Next.js → Express → PostgreSQL) | Alexander (con Favio) | 2 dic |
-| Diapositivas: justificación de PostgreSQL, flujo cliente-servidor, desafíos y soluciones | Eduardo y Diego (cada uno aporta su módulo) | 3 dic |
-| Ensayo completo de la demo con la app publicada | Todos | 4 dic |
-| Presentación | Todos | 5 dic |
+- [ ] **B4.2 · Fecha límite dentro de las fechas del proyecto** · rama `feature/diego-fecha-limite` · 2 dic
+  - Al crear o editar una tarea, si el proyecto tiene `fecha_fin`, la `fechaLimite` no puede ser posterior → 400 "La fecha límite no puede ser posterior al fin del proyecto (…)".
+  - Archivo: `src/services/tareas.service.js` (`crearTarea` y `actualizarTarea`).
+  - **Terminado cuando:** hay pruebas de una fecha válida y de una posterior al fin del proyecto.
+
+### Eduardo · Etiquetas y comentarios
+
+- [ ] **B5.1 · Editar un comentario propio** · rama `feature/eduardo-editar-comentario` · 1 dic
+  - Nuevo endpoint `PUT /comentarios/:id` con `{ "contenido": "..." }`. Solo el **autor** puede editar (otro → 403).
+  - Agregar la columna `editado_en timestamptz` a `comentarios` en `db/schema.sql` y devolverla como `editadoEn` (null si nunca se editó).
+  - Archivos: `src/services/comentarios.service.js`, `src/controllers/comentarios.controller.js`, `src/routes/comentarios.routes.js`.
+  - ⚠️ Cambia el esquema: avisar al grupo antes del merge.
+  - **Terminado cuando:** hay pruebas de editar el propio (200 y `editadoEn` con fecha) y uno ajeno (403).
+
+- [ ] **B5.2 · Máximo 5 etiquetas por tarea** · rama `feature/eduardo-limite-etiquetas` · 2 dic
+  - En `validarDatosTarea` (`src/validaciones/tareas.validacion.js`): si `etiquetaIds` tiene más de 5 → 400 "Una tarea admite como máximo 5 etiquetas".
+  - Coordinar con Diego, porque comparten el archivo de validación de tareas.
+  - **Terminado cuando:** hay una prueba con 6 etiquetas que recibe 400.
+
+### Favio · Dashboard y despliegue
+
+- [ ] **B6.1 · Dashboard filtrado por proyecto** · rama `feature/favio-dashboard-proyecto` · 1 dic
+  - `GET /dashboard?proyectoId=` calcula los indicadores y gráficos **solo de ese proyecto**, comprobando primero que el usuario tenga acceso (`verificarAccesoAlProyecto`, 403 si no).
+  - Archivos: `src/services/dashboard.service.js`, `src/controllers/dashboard.controller.js`.
+  - **Terminado cuando:** hay pruebas con un proyecto propio (200) y con uno sin acceso (403).
+
+- [ ] **B6.2 · Pruebas automáticas en cada Pull Request** · rama `feature/favio-pruebas-automaticas` · 2 dic
+  - Crear `.github/workflows/pruebas.yml` (GitHub Actions): levanta un PostgreSQL de prueba, ejecuta `npm ci`, `npm run db:iniciar`, arranca la API y corre `npm run probar`.
+  - Las variables del flujo son de prueba (nunca las reales de Supabase).
+  - **Terminado cuando:** un Pull Request muestra el check verde de las pruebas.
+
+- [ ] **Revisión** · del 1 al 3 dic · Revisar y hacer merge de los Pull Request del equipo, y confirmar en Render que cada publicación termina bien.
 
 ---
 
@@ -142,11 +174,84 @@ routes  →  middlewares  →  controllers  →  services  →  PostgreSQL
 - Valores fijos tal como están en `src/utils/constantes.js`: roles `ADMIN / LIDER / MIEMBRO`, estados `pendiente / en_progreso / hecho`, prioridades `baja / media / alta`.
 - Comentarios solo donde explican el **por qué** de una regla.
 
-### 3.7 Antes de subir un cambio
+### 3.7 Cómo debe verse el código (con ejemplos)
+
+Todo el código nuevo debe parecerse al que ya existe. Antes de escribir, abre un archivo de la misma capa y sigue su forma.
+
+**Nombres que digan qué son o qué hacen**
+
+| Qué | Cómo se escribe | ✅ Así | ❌ Así no |
+|---|---|---|---|
+| Variables | `camelCase`, en español, sustantivos | `proyectoId`, `tareasVencidas`, `claveHash` | `pid`, `data`, `x`, `taskList` |
+| Booleanos | Empiezan con `es`, `puede`, `tiene`, `hay` | `esAdmin`, `puedeMoverTarea`, `hayMas` | `admin`, `flag`, `ok` |
+| Funciones | `camelCase`, verbo + qué hace | `crearTarea`, `buscarUsuarioPorCorreo`, `validarFechaOpcional` | `tarea()`, `procesar()`, `handleData()` |
+| Constantes | `MAYUSCULAS` | `ROLES`, `ESTADOS_TAREA`, `RONDAS_CIFRADO` | `roles`, `max` |
+| Archivos | En español, con su capa | `tareas.service.js`, `verificarToken.js` | `utils2.js`, `nuevo.js` |
+| Tablas y columnas | `snake_case`, en español | `fecha_limite`, `proyecto_miembros` | `fechaLimite`, `TaskMembers` |
+| JSON de la API | `camelCase` (con alias en SQL) | `t.fecha_limite AS "fechaLimite"` | devolver `fecha_limite` tal cual |
+
+Sin tildes ni ñ en los nombres (`anio`, `descripcion`, `contrasena`). Los textos para el usuario sí llevan tildes.
+
+**Ruta:** solo URL, middlewares y controlador, con el RF en un comentario.
+```js
+router.patch("/:id/estado", verificarToken, tareasController.cambiarEstado); // RF-22
+```
+
+**Controlador:** valida, llama al servicio y responde. Nada más.
+```js
+export async function cambiarEstado(req, res) {
+  const tareaId = validarId(req.params.id);
+  const { estado } = validarCambioEstado(req.body);
+  const tarea = await tareasService.cambiarEstadoTarea(req.usuario, tareaId, estado);
+  res.json(tarea);
+}
+```
+
+**Servicio:** permisos, reglas de negocio y SQL parametrizado. Los errores se lanzan con `ErrorHttp`.
+```js
+export async function cambiarEstadoTarea(usuario, tareaId, estado) {
+  const tarea = await buscarTarea(tareaId);
+
+  if (!puedeCambiarEstadoDeTarea(usuario, tarea)) {
+    throw sinPermiso("Solo puedes cambiar el estado de las tareas asignadas a ti");
+  }
+
+  await consultar("UPDATE tareas SET estado = $1, actualizado_en = now() WHERE id = $2", [estado, tareaId]);
+  return consultarTareaCompleta(tareaId);
+}
+```
+
+**Lo que no se hace:**
+```js
+// ❌ SQL armado con los datos del usuario (inyección SQL)
+consultar(`SELECT * FROM tareas WHERE titulo = '${req.query.buscar}'`);
+
+// ❌ SQL o lógica de negocio dentro de un controlador o una ruta
+router.get("/", async (req, res) => { const { rows } = await pool.query("SELECT ..."); res.json(rows); });
+
+// ❌ Responder errores a mano con otro formato
+res.status(400).send("error");          // ✅ throw datosInvalidos("Mensaje claro")
+
+// ❌ try/catch en cada controlador: Express 5 ya envía los errores a manejarErrores
+```
+
+**Comentarios:** solo para explicar el **por qué** de una regla, en una línea.
+```js
+// Mismo mensaje si el correo no existe o si la clave es incorrecta, para no revelar qué correos están registrados.
+```
+
+### 3.8 Antes de subir un cambio
 1. `npm run dev` funciona sin errores.
 2. Con datos de prueba recién cargados, `npm run probar` sigue en **92 de 92** (o más, si agregaste pruebas).
 3. No subes `.env` (`git status` no debe mostrarlo).
 4. Actualizas este ROADMAP (y `HISTORIAL.md` si tomaste una decisión).
-5. `git pull` antes de `git push`.
+5. Subes tu rama y abres un Pull Request hacia `main` (nunca se sube directo a `main`).
 
 ⚠️ **No ejecutes `npm run db:iniciar` contra la base del equipo sin avisar:** borra todos los datos.
+
+### 3.9 Commits y push cuando se usa un asistente de programación
+Si trabajas con un asistente o agente de programación en este repositorio:
+- El asistente **no ejecuta** `git add`, `git commit`, `git push`, `git merge`, `git rebase`, `git reset` ni ningún comando que cambie el historial o el repositorio remoto.
+- Al terminar, el asistente **solo propone**: un resumen de lo que cambió, el mensaje de commit sugerido y los comandos para subirlo.
+- **Tú** revisas los cambios (`git status` y `git diff`) y ejecutas el commit y el push.
+- Los mensajes de commit llevan solo la descripción del cambio: **sin firmas ni líneas de coautoría** (`Co-Authored-By`, "Generated with"…). El autor del commit es el integrante que lo sube.
