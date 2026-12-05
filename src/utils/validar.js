@@ -52,6 +52,9 @@ export function validarClave(valor, campo = "clave") {
     throw datosInvalidos(`La ${campo} debe tener al menos 8 caracteres`);
   }
   if (valor.length > 72) throw datosInvalidos(`La ${campo} admite como máximo 72 caracteres`);
+  if (!/\p{L}/u.test(valor) || !/\d/.test(valor)) {
+    throw datosInvalidos("La contraseña debe tener al menos una letra y un número");
+  }
   return valor;
 }
 
