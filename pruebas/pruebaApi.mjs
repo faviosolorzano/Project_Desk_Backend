@@ -45,6 +45,28 @@ const maria = await login("maria@projectdesk.com");
 const carlos = await login("carlos@projectdesk.com");
 esperar("logins de prueba", admin && lider && maria && carlos);
 
+
+console.log("== Límite de intentos de login (B1.1)");
+const correoLimite = `limite${Date.now()}@test.com`;
+for (let i = 1; i <= 5; i++) {
+  r = await pedir("POST", "/auth/login", { cuerpo: { correo: correoLimite, clave: "incorrecta" } });
+  esperar(`intento fallido ${i} responde 401`, r.estado === 401, r);
+}
+r = await pedir("POST", "/auth/login", { cuerpo: { correo: correoLimite, clave: "incorrecta" } });
+esperar("intento 6 responde 429 con mensaje", r.estado === 429 && /Demasiados intentos/.test(r.datos?.error), r);
+
+for (let i = 0; i < 4; i++) {
+  await pedir("POST", "/auth/login", { cuerpo: { correo: "carlos@projectdesk.com", clave: "incorrecta" } });
+}
+r = await pedir("POST", "/auth/login", { cuerpo: { correo: "carlos@projectdesk.com", clave: "Demo12345" } });
+esperar("login correcto antes del límite responde 200", r.estado === 200, r);
+for (let i = 0; i < 4; i++) {
+  await pedir("POST", "/auth/login", { cuerpo: { correo: "carlos@projectdesk.com", clave: "incorrecta" } });
+}
+r = await pedir("POST", "/auth/login", { cuerpo: { correo: "carlos@projectdesk.com", clave: "incorrecta" } });
+esperar("el contador se reinició: otro fallo sigue siendo 401, no 429", r.estado === 401, r);
+await pedir("POST", "/auth/login", { cuerpo: { correo: "carlos@projectdesk.com", clave: "Demo12345" } });
+
 r = await pedir("GET", "/auth/perfil", { token: maria }); esperar("perfil", r.estado === 200 && r.datos.correo === "maria@projectdesk.com", r);
 r = await pedir("PUT", "/auth/perfil", { token: maria, cuerpo: { nombre: "María López" } }); esperar("editar perfil", r.datos?.nombre === "María López", r);
 r = await pedir("PATCH", "/auth/clave", { token: maria, cuerpo: { claveActual: "mala", claveNueva: "NuevaClave1" } }); esperar("cambiar clave con actual mala 400", r.estado === 400, r);
