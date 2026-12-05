@@ -34,6 +34,13 @@ r = await pedir("POST", "/auth/registro", { cuerpo: { nombre: "Nuevo", correo: "
 esperar("correo duplicado 409", r.estado === 409, r);
 r = await pedir("POST", "/auth/registro", { cuerpo: { nombre: "X", correo: "malo", clave: "123" } });
 esperar("registro inválido 400", r.estado === 400, r);
+
+console.log("== Contraseña segura (B1.2)");
+r = await pedir("POST", "/auth/registro", { cuerpo: { nombre: "Solo Letras", correo: "sololetras@test.com", clave: "SoloLetrasAbc" } });
+esperar("registro con clave solo con letras 400 con mensaje claro", r.estado === 400 && /una letra y un número/.test(r.datos?.error), r);
+r = await pedir("POST", "/auth/registro", { cuerpo: { nombre: "Solo Numeros", correo: "solonumeros@test.com", clave: "12345678" } });
+esperar("registro con clave solo con números 400 con mensaje claro", r.estado === 400 && /una letra y un número/.test(r.datos?.error), r);
+
 r = await pedir("POST", "/auth/login", { cuerpo: { correo: "admin@projectdesk.com", clave: "incorrecta" } });
 esperar("clave incorrecta 401", r.estado === 401, r);
 r = await pedir("GET", "/proyectos"); esperar("sin token 401", r.estado === 401, r);
@@ -44,7 +51,6 @@ const lider = await login("lider@projectdesk.com");
 const maria = await login("maria@projectdesk.com");
 const carlos = await login("carlos@projectdesk.com");
 esperar("logins de prueba", admin && lider && maria && carlos);
-
 
 console.log("== Límite de intentos de login (B1.1)");
 const correoLimite = `limite${Date.now()}@test.com`;
@@ -70,6 +76,10 @@ await pedir("POST", "/auth/login", { cuerpo: { correo: "carlos@projectdesk.com",
 r = await pedir("GET", "/auth/perfil", { token: maria }); esperar("perfil", r.estado === 200 && r.datos.correo === "maria@projectdesk.com", r);
 r = await pedir("PUT", "/auth/perfil", { token: maria, cuerpo: { nombre: "María López" } }); esperar("editar perfil", r.datos?.nombre === "María López", r);
 r = await pedir("PATCH", "/auth/clave", { token: maria, cuerpo: { claveActual: "mala", claveNueva: "NuevaClave1" } }); esperar("cambiar clave con actual mala 400", r.estado === 400, r);
+r = await pedir("PATCH", "/auth/clave", { token: maria, cuerpo: { claveActual: "Demo12345", claveNueva: "SoloLetrasAbc" } });
+esperar("cambiar clave solo con letras 400 con mensaje claro", r.estado === 400 && /una letra y un número/.test(r.datos?.error), r);
+r = await pedir("PATCH", "/auth/clave", { token: maria, cuerpo: { claveActual: "Demo12345", claveNueva: "Demo12345" } });
+esperar("Demo12345 sigue siendo válida al cambiar la clave (200)", r.estado === 200, r);
 
 console.log("== Usuarios (ADMIN)");
 r = await pedir("GET", "/usuarios", { token: maria }); esperar("miembro no lista usuarios 403", r.estado === 403, r);

@@ -50,7 +50,7 @@ https://github.com/faviosolorzano/Project_Desk/blob/main/docs/TRAZABILIDAD.md
   - Un inicio de sesión correcto reinicia el contador. Guardarlo en memoria (`Map`), sin librerías nuevas.
   - **Terminado cuando:** hay pruebas nuevas para el intento 6 (429) y para el reinicio del contador, y las demás siguen pasando.
 
-- [ ] **B1.2 · Contraseñas más seguras** · rama `feature/alexander-clave-segura` · 2 dic
+- [x] **B1.2 · Contraseñas más seguras** · rama `feature/alexander-clave-segura` · 2 dic
   - En `validarClave` (`src/utils/validar.js`): además de 8 caracteres, exigir **al menos una letra y un número**.
   - Aplica al registro y al cambio de contraseña, con un mensaje claro: "La contraseña debe tener al menos una letra y un número".
   - La clave de prueba `Demo12345` sigue siendo válida.
