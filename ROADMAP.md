@@ -44,7 +44,7 @@ https://github.com/faviosolorzano/Project_Desk/blob/main/docs/TRAZABILIDAD.md
 
 ### Alexander · Autenticación y seguridad
 
-- [ ] **B1.1 · Limitar los intentos de inicio de sesión** · rama `feature/alexander-limite-login` · 1 dic
+- [x] **B1.1 · Limitar los intentos de inicio de sesión** · rama `feature/alexander-limite-login` · 1 dic
   - Crear `src/middlewares/limitarIntentosLogin.js` y usarlo solo en `POST /auth/login` (`src/routes/auth.routes.js`).
   - Máximo **5 intentos fallidos por correo en 15 minutos**. El intento 6 responde **429** con `{ "error": "Demasiados intentos. Intenta de nuevo en X minutos" }`.
   - Un inicio de sesión correcto reinicia el contador. Guardarlo en memoria (`Map`), sin librerías nuevas.
